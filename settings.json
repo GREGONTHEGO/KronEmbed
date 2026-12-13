@@ -1,0 +1,58 @@
+{
+  "data_dir": "data",
+  "regimes": ["uniform", "scale_free", "community", "disassortative", "kronfit"],
+  "evaluation": {
+    "runs": 10,
+    "pairs_per_group": 1000,
+    "min_k": 5,
+    "max_k": 40,
+    "fine_until": 22
+  },
+  "training": {
+    "epochs": 40,
+    "steps_per_epoch": 4000
+  },
+  "loss": {
+    "global_loss_scale": 25.0,
+    "smooth_l1_beta": 0.1,
+    "unit_tau": 0.3,
+    "digit_tau": 0.5,
+    "bucket_bounds": [-5.0, -20.0]
+  },
+  "sampling": {
+    "max_pairs_stoch": 1500,
+    "max_pairs_det": 2000,
+    "budget_stoch": 120000,
+    "budget_det": 300000
+  },
+  "jobs": [
+    {
+      "model_name": "Stoch 3x3",
+      "core_size": 3,
+      "is_stoch": true,
+      "min_iters": 3,
+      "max_iters": 20
+    },
+    {
+      "model_name": "Det 3x3",
+      "core_size": 3,
+      "is_stoch": false,
+      "min_iters": 3,
+      "max_iters": 20
+    },
+    {
+      "model_name": "Stoch 2x2",
+      "core_size": 2,
+      "is_stoch": true,
+      "min_iters": 5,
+      "max_iters": 30
+    },
+    {
+      "model_name": "Det 2x2",
+      "core_size": 2,
+      "is_stoch": false,
+      "min_iters": 5,
+      "max_iters": 30
+    }
+  ]
+}
